@@ -1,0 +1,44 @@
+/* Bohórquez Style: tokens de marca (fuente: manual de identidad). */
+
+:root {
+  /* Colores */
+  --color-plum: #3b1842;        /* Primario: cabecera, botones, secciones destacadas */
+  --color-lavender: #e6d7ea;    /* Secundario: tarjetas, fondos suaves */
+  --color-gold: #d4b483;        /* Acento: bordes finos, íconos, detalles */
+  --color-ivory: #faf7f2;       /* Fondo general */
+  --color-ink: #2a222b;         /* Texto principal */
+
+  /* Derivados (estados e interfaz) */
+  --color-plum-hover: #52245b;
+  --color-ink-soft: #5c5260;    /* Texto secundario sobre marfil */
+  --color-line: #e3d9cc;        /* Bordes suaves sobre marfil */
+  --color-error: #a3263d;
+  --color-success: #2f6b4f;
+
+  /* Tipografía (Google Fonts) */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Montserrat", "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+
+  /* Escala */
+  --text-base: 1.0625rem;       /* 17px */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 6px 24px rgba(59, 24, 66, 0.12);
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+}
+
+/*
+  Uso del dorado:
+  - Sobre ciruela (#3b1842) se lee bien, también como texto.
+  - Sobre marfil (#faf7f2) tiene poco contraste: úsalo solo en bordes, líneas e íconos decorativos,
+    nunca para texto.
+*/

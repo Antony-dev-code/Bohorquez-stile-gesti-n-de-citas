@@ -1,0 +1,22 @@
+# Dependencias
+node_modules/
+
+# Secretos y configuración local (usa .env.example como plantilla)
+.env
+
+# Base de datos con citas y datos personales de clientas
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Índice de embeddings: se genera solo al arrancar el servidor (npm run build-index)
+server/data/embeddings.json
+
+# Originales pesados de imágenes (las versiones web están en public/img)
+assets-originales/
+
+# Registros y archivos del sistema
+*.log
+Thumbs.db
+.DS_Store

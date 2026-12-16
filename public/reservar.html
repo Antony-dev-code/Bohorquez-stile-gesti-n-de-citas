@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar cita | Bohórquez Style</title>
+  <meta name="theme-color" content="#3B1842">
+  <link rel="icon" type="image/png" href="/img/logo-mariposa-dorada.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/chat.css">
+  <link rel="stylesheet" href="/css/booking.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="Bohórquez Style, inicio">
+        <img src="/img/logo-mariposa-dorada.png" alt="" width="48" height="48">
+        <span class="brand__name">Bohórquez<small>Style</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="/#servicios">Servicios</a>
+        <a href="/reservar" aria-current="page">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="booking">
+    <div class="container">
+      <div class="booking__head">
+        <p class="eyebrow">Reserva en línea</p>
+        <h1>Reserva tu cita</h1>
+        <p>Elige el servicio, un horario libre y déjanos tus datos. La estilista te contactará para confirmar.</p>
+      </div>
+
+      <div id="booking-flow">
+        <!-- Paso 1 -->
+        <section class="step" aria-labelledby="paso1">
+          <h2 class="step__title" id="paso1"><span class="step__num" aria-hidden="true">1</span>Elige tu servicio</h2>
+          <div id="service-select" class="service-select" aria-live="polite"><p>Cargando servicios…</p></div>
+        </section>
+
+        <!-- Paso 2 -->
+        <section class="step step--locked" id="step-date" aria-labelledby="paso2">
+          <h2 class="step__title" id="paso2"><span class="step__num" aria-hidden="true">2</span>Elige día y hora</h2>
+          <p id="date-locked-hint" class="slots__hint">Primero elige un servicio para ver los horarios disponibles.</p>
+          <div class="schedule" id="schedule" hidden>
+            <div class="cal">
+              <div class="cal__bar">
+                <button type="button" class="cal__nav" id="cal-prev" aria-label="Mes anterior">&#8249;</button>
+                <h3 class="cal__title" id="cal-title" aria-live="polite"></h3>
+                <button type="button" class="cal__nav" id="cal-next" aria-label="Mes siguiente">&#8250;</button>
+              </div>
+              <div class="cal__grid" id="cal-grid" role="group" aria-labelledby="cal-title"></div>
+              <p class="cal__legend">Los días con número tienen horarios libres. Los días en gris no tienen cupo o no atendemos.</p>
+            </div>
+            <div class="slots" aria-live="polite">
+              <h3 class="slots__title" id="slots-title">Horarios</h3>
+              <div id="slots"><p class="slots__hint">Elige un día en el calendario.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Paso 3 -->
+        <section class="step" id="step-data" aria-labelledby="paso3" hidden>
+          <h2 class="step__title" id="paso3"><span class="step__num" aria-hidden="true">3</span>Tus datos</h2>
+          <div class="summary" id="summary" aria-live="polite"></div>
+
+          <div class="alert alert--error" id="form-error" role="alert" hidden></div>
+
+          <form id="booking-form" novalidate>
+            <div class="field" data-field="clientName">
+              <label for="clientName">Nombre completo</label>
+              <input type="text" id="clientName" name="clientName" autocomplete="name" maxlength="80" required aria-describedby="clientName-error">
+              <p class="field__error" id="clientName-error" hidden></p>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="phone">Celular <span class="hint">(la estilista te llamará para confirmar)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="300 123 4567" maxlength="20" required aria-describedby="phone-error">
+              <p class="field__error" id="phone-error" hidden></p>
+            </div>
+            <div class="field" data-field="hairNotes">
+              <label for="hairNotes">Sobre tu cabello <span class="hint">(opcional)</span></label>
+              <textarea id="hairNotes" name="hairNotes" maxlength="500" placeholder="Largo, y si has tenido tintes, alisados o decoloraciones. Esto nos ayuda a calcular el tiempo." aria-describedby="hairNotes-error"></textarea>
+              <p class="field__error" id="hairNotes-error" hidden></p>
+            </div>
+
+            <div class="consent field" data-field="consent">
+              <p><strong>Tratamiento de tus datos.</strong> Bohórquez Style S.A.S. usará tu nombre, celular y las notas de tu cabello solo para gestionar esta cita y contactarte. No los usamos para publicidad ni los compartimos con terceros. Puedes conocer, actualizar o pedir la eliminación de tus datos cuando quieras.
+                <a href="/politica-datos" target="_blank" rel="noopener">Leer la política completa</a>.</p>
+              <label class="consent__check">
+                <input type="checkbox" id="consent" name="consent" aria-describedby="consent-error">
+                <span>Autorizo el tratamiento de mis datos personales según esta política.</span>
+              </label>
+              <p class="field__error" id="consent-error" hidden></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn" id="submit-btn">Solicitar cita</button>
+              <button type="button" class="btn btn--ghost" id="back-btn">Cambiar horario</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Confirmación -->
+      <section id="done" class="step done" hidden aria-labelledby="done-title" tabindex="-1">
+        <img src="/img/logo-mariposa-dorada.png" alt="" width="110" height="110">
+        <h2 id="done-title">¡Recibimos tu solicitud!</h2>
+        <p id="done-message"></p>
+        <div class="summary done__card" id="done-summary"></div>
+        <p class="slots__hint">Tu cita queda <strong>pendiente</strong> hasta que la estilista la confirme por teléfono.</p>
+        <p><button type="button" class="btn" id="again-btn">Reservar otra cita</button></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; 2026 Bohórquez Style. Todos los derechos reservados.</p>
+      <p><a href="/politica-datos">Política de tratamiento de datos</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/booking.js"></script>
+  <script type="module" src="/js/chat.js"></script>
+</body>
+</html>

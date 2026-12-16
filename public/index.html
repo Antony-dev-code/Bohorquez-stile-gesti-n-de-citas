@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bohórquez Style | Estudio de estilismo y cuidado capilar</title>
+  <meta name="description" content="Bohórquez Style: corte, color, tratamientos capilares y alisados. Reserva tu cita en línea.">
+  <meta name="theme-color" content="#3B1842">
+  <link rel="icon" type="image/png" href="/img/logo-mariposa-dorada.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/chat.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="Bohórquez Style, inicio">
+        <img src="/img/logo-mariposa-dorada.png" alt="" width="48" height="48">
+        <span class="brand__name">Bohórquez<small>Style</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#salon">El salón</a>
+        <a href="#horario">Horario</a>
+        <a class="btn btn--gold" href="/reservar">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div>
+          <p class="eyebrow" style="color: var(--color-gold)">Estudio de estilismo y cuidado capilar</p>
+          <h1>Tu cabello, <em>tu transformación</em></h1>
+          <p>Corte, color y tratamientos con atención cercana. Elige tu servicio y reserva el horario que mejor te quede.</p>
+          <div class="hero__actions">
+            <a class="btn btn--gold" href="/reservar">Reservar cita</a>
+            <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+        <div class="hero__art">
+          <img src="/img/logo-mariposa-dorada.png" alt="Mariposa con las letras B y S, logo de Bohórquez Style" width="440" height="440">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="salon" aria-labelledby="salon-titulo">
+      <div class="container">
+        <div class="section__intro">
+          <p class="eyebrow">El salón</p>
+          <h2 id="salon-titulo">Un espacio pensado para ti</h2>
+          <p>Luz natural, calma y una estilista dedicada a tu cabello durante toda la cita.</p>
+        </div>
+
+        <div class="carousel" data-carousel role="region" aria-roledescription="carrusel" aria-label="Fotos del salón">
+          <div class="carousel__track">
+            <figure class="carousel__slide" role="group" aria-roledescription="foto" aria-label="1 de 3">
+              <img src="/img/salon-1.jpg" width="1920" height="1080" alt="Puestos de trabajo con espejos arqueados dorados y sillones color ciruela, junto a grandes ventanales.">
+              <figcaption class="carousel__caption">Puestos de estilismo</figcaption>
+            </figure>
+            <figure class="carousel__slide" role="group" aria-roledescription="foto" aria-label="2 de 3">
+              <img src="/img/salon-2.jpg" width="1920" height="1080" loading="lazy" alt="Vista general del salón con recepción, sala de espera y puestos de estilismo.">
+              <figcaption class="carousel__caption">Vista general</figcaption>
+            </figure>
+            <figure class="carousel__slide" role="group" aria-roledescription="foto" aria-label="3 de 3">
+              <img src="/img/salon-3.jpg" width="1920" height="1080" loading="lazy" alt="Recepción y sala de espera con sofá ciruela y el logo de Bohórquez Style en la pared.">
+              <figcaption class="carousel__caption">Recepción y sala de espera</figcaption>
+            </figure>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Foto anterior">&#8249;</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="Foto siguiente">&#8250;</button>
+          <div class="carousel__dots" role="group" aria-label="Elegir foto"></div>
+        </div>
+        <p class="carousel__note">Imágenes ilustrativas.</p>
+      </div>
+    </section>
+
+    <section class="section section--lavender" id="servicios" aria-labelledby="servicios-titulo">
+      <div class="container">
+        <div class="section__intro">
+          <p class="eyebrow">Servicios</p>
+          <h2 id="servicios-titulo">Lo que hacemos por tu cabello</h2>
+          <p>Precios en pesos colombianos. La duración incluye la preparación, para que sepas cuánto tiempo reservar.</p>
+        </div>
+        <div id="services-list" aria-live="polite"><p>Cargando servicios…</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="horario" aria-labelledby="horario-titulo">
+      <div class="container">
+        <div class="section__intro">
+          <p class="eyebrow">Horario y citas</p>
+          <h2 id="horario-titulo">Cuándo puedes visitarnos</h2>
+        </div>
+        <div class="info-grid">
+          <dl>
+            <dt>Horario</dt>
+            <dd id="hours-list">Cargando horario…</dd>
+          </dl>
+          <dl>
+            <dt>Cómo reservar</dt>
+            <dd>Elige tu servicio, escoge un horario libre y déjanos tus datos. La estilista te llama para confirmar tu cita.</dd>
+          </dl>
+          <dl>
+            <dt>Atención personalizada</dt>
+            <dd>Atendemos una clienta a la vez, por eso cada servicio tiene su tiempo completo.</dd>
+          </dl>
+        </div>
+        <p style="margin-top: var(--space-4)"><a class="btn" href="/reservar">Reservar cita</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; 2026 Bohórquez Style. Todos los derechos reservados.</p>
+      <p><a href="/politica-datos">Política de tratamiento de datos</a> · <a href="/laboratorio">Laboratorio de embeddings</a> · <a href="/admin">Acceso estilista</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/home.js"></script>
+  <script type="module" src="/js/chat.js"></script>
+</body>
+</html>

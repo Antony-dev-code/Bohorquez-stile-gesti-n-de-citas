@@ -1,0 +1,7 @@
+# Normaliza los saltos de línea para que Windows y otros sistemas no generen cambios falsos.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary

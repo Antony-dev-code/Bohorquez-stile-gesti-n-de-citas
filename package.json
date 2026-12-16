@@ -1,0 +1,20 @@
+{
+  "name": "bohorquez-style",
+  "version": "0.1.0",
+  "description": "Gestión de citas con chatbot para el salón Bohórquez Style",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "build-index": "node scripts/build-index.js",
+    "calibrate": "node scripts/calibrate.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6"
+  }
+}

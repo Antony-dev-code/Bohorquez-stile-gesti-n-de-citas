@@ -1,0 +1,193 @@
+/* Página de reserva */
+
+.booking { padding-block: var(--space-5) var(--space-6); }
+.booking__head { margin-bottom: var(--space-4); }
+
+.step {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  box-shadow: 0 2px 10px rgba(59, 24, 66, 0.05);
+}
+.step[hidden] { display: none; }
+.step--locked { opacity: 0.55; pointer-events: none; }
+.step__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--color-plum);
+  margin: 0 0 var(--space-3);
+  line-height: 1.1;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.step__num {
+  flex: none;
+  width: 2.2rem; height: 2.2rem;
+  border-radius: 50%;
+  background: var(--color-plum);
+  color: var(--color-gold);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+}
+
+/* Paso 1: servicios */
+.service-select { display: grid; gap: var(--space-3); }
+.service-group legend {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+.service-group { border: 0; padding: 0; margin: 0 0 var(--space-3); min-width: 0; }
+.service-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--space-2); }
+.service-option { position: relative; }
+.service-option input { position: absolute; opacity: 0; inset: 0; cursor: pointer; width: 100%; height: 100%; margin: 0; }
+.service-option label {
+  display: block;
+  height: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-ivory);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.service-option input:checked + label { border-color: var(--color-plum); background: var(--color-lavender); box-shadow: inset 0 0 0 1px var(--color-plum); }
+.service-option input:focus-visible + label { outline: 3px solid var(--color-plum); outline-offset: 2px; }
+.service-option label:hover { border-color: var(--color-gold); }
+.service-option__name { display: block; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--color-plum); line-height: 1.15; }
+.service-option__meta { display: block; font-size: 0.9rem; color: var(--color-ink-soft); margin-top: 0.2rem; }
+
+/* Paso 2: calendario */
+.schedule { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+@media (max-width: 800px) { .schedule { grid-template-columns: minmax(0, 1fr); } }
+
+.cal__bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); }
+.cal__title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--color-plum); margin: 0; text-transform: none; letter-spacing: 0; }
+.cal__nav {
+  width: 2.75rem; height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-plum);
+  background: transparent;
+  color: var(--color-plum);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.cal__nav:hover:not([disabled]) { background: var(--color-lavender); }
+.cal__nav[disabled] { opacity: 0.35; cursor: not-allowed; }
+.cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal__dow { text-align: center; font-family: var(--font-ui); font-size: 0.75rem; font-weight: 600; color: var(--color-ink-soft); padding-block: var(--space-2); }
+.cal__day {
+  aspect-ratio: 1;
+  min-height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-lavender);
+  color: var(--color-plum);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.cal__day:hover:not([disabled]) { border-color: var(--color-gold); }
+.cal__day[disabled] { background: transparent; color: #a79faa; cursor: not-allowed; font-weight: 400; text-decoration: line-through; text-decoration-color: transparent; }
+.cal__day[aria-pressed="true"] { background: var(--color-plum); color: var(--color-ivory); border-color: var(--color-gold); }
+.cal__day--today { box-shadow: inset 0 0 0 2px var(--color-gold); }
+.cal__empty { visibility: hidden; }
+.cal__legend { font-size: 0.85rem; color: var(--color-ink-soft); margin: var(--space-2) 0 0; }
+
+.slots__title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--color-plum); margin: 0 0 var(--space-2); text-transform: none; letter-spacing: 0; }
+.slots__group { margin-bottom: var(--space-3); }
+.slots__group h5 { margin: 0 0 var(--space-2); font-family: var(--font-ui); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-soft); }
+.slots__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.slot {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-plum);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-plum);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.slot:hover { background: var(--color-lavender); }
+.slot[aria-pressed="true"] { background: var(--color-plum); color: var(--color-ivory); border-color: var(--color-gold); }
+.slots__hint { color: var(--color-ink-soft); }
+
+/* Paso 3: formulario */
+.summary {
+  background: var(--color-lavender);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.summary strong { font-family: var(--font-display); font-size: 1.3rem; color: var(--color-plum); }
+.summary p { margin: 0.2rem 0 0; }
+.field { margin-bottom: var(--space-3); }
+.field label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.field .hint { font-weight: 400; color: var(--color-ink-soft); font-size: 0.9rem; }
+.field input[type="text"], .field input[type="tel"], .field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #b9aebd;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+}
+.field textarea { min-height: 6rem; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 3px solid var(--color-plum); outline-offset: 1px; border-color: var(--color-plum); }
+.field--error input, .field--error textarea { border-color: var(--color-error); }
+.field__error { color: var(--color-error); font-size: 0.9rem; margin: 0.3rem 0 0; font-weight: 500; }
+.consent {
+  background: var(--color-ivory);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: 0.95rem;
+}
+.consent p { margin: 0 0 var(--space-2); }
+.consent__check { display: flex; gap: var(--space-2); align-items: flex-start; font-weight: 600; }
+.consent__check input { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; flex: none; accent-color: var(--color-plum); }
+.field--error.consent { border-color: var(--color-error); }
+
+.alert { padding: var(--space-3); border-radius: var(--radius-sm); margin-bottom: var(--space-3); border: 1px solid; }
+.alert[hidden] { display: none; }
+.alert--error { background: #fbeef0; border-color: var(--color-error); color: #6b1424; }
+.alert--info { background: var(--color-lavender); border-color: var(--color-plum); }
+
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.spinner { width: 1.1rem; height: 1.1rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+
+/* Confirmación */
+.done { text-align: center; padding-block: var(--space-4); }
+.done img {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto var(--space-3);
+  padding: 16px;
+  border-radius: 50%;
+  background: var(--color-plum);
+  border: 2px solid var(--color-gold);
+  object-fit: contain;
+}
+.done h2 { margin-bottom: var(--space-2); }
+.done__card { max-width: 480px; margin: var(--space-4) auto; text-align: left; }

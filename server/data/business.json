@@ -1,0 +1,30 @@
+{
+  "name": "Bohorquez Style",
+  "timezone": "America/Bogota",
+  "currency": "COP",
+  "slotGridMinutes": 30,
+  "minNoticeHours": 12,
+  "maxDaysAhead": 30,
+  "weeklyHours": {
+    "0": [],
+    "1": [["09:00", "13:00"], ["15:00", "20:00"]],
+    "2": [["09:00", "13:00"], ["15:00", "20:00"]],
+    "3": [["09:00", "13:00"], ["15:00", "20:00"]],
+    "4": [["09:00", "13:00"], ["15:00", "20:00"]],
+    "5": [["09:00", "13:00"], ["15:00", "20:00"]],
+    "6": [["09:00", "13:00"], ["15:00", "20:00"]]
+  },
+  "legal": {
+    "_aviso": "Datos genéricos de demo. Reemplazar por los reales antes de usar con clientas.",
+    "responsibleName": "Bohorquez Style S.A.S.",
+    "nit": "900.000.000-0",
+    "city": "Bogotá D.C., Colombia",
+    "address": "Calle 00 # 00-00",
+    "contactEmail": "datos@bohorquezstyle.example",
+    "contactPhone": "300 000 0000",
+    "dataPolicyVersion": "demo-1.0",
+    "dataPolicyDate": "2026-12-10",
+    "retentionMonths": 12
+  },
+  "notes": "weeklyHours es solo el horario inicial: una vez que la estilista lo edita desde el panel, manda el guardado en la base de datos. Clave: 0 = domingo, 1 = lunes ... 6 = sábado. Una sola clienta a la vez. Un servicio debe caber completo dentro de una franja."
+}

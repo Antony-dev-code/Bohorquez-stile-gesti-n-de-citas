@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de la estilista | Bohórquez Style</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3B1842">
+  <link rel="icon" type="image/png" href="/img/logo-mariposa-dorada.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="Bohórquez Style, ir al sitio">
+        <img src="/img/logo-mariposa-dorada.png" alt="" width="48" height="48">
+        <span class="brand__name">Bohórquez<small>Panel</small></span>
+      </a>
+      <nav class="nav" aria-label="Panel">
+        <a href="/">Ver sitio</a>
+        <button type="button" class="btn btn--gold btn--small" id="logout-btn" hidden>Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="admin">
+    <!-- Acceso -->
+    <section id="login-view" class="login" aria-labelledby="login-title" hidden>
+      <div class="login__card">
+        <img src="/img/logo-mariposa-dorada.png" alt="" width="84" height="84" class="login__logo">
+        <h1 id="login-title">Acceso de la estilista</h1>
+        <p class="login__lead">Escribe tu contraseña para ver y gestionar las solicitudes de cita.</p>
+
+        <div class="alert alert--info" id="login-notice" role="status" hidden></div>
+        <div class="alert alert--error" id="login-error" role="alert" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="password">Contraseña</label>
+            <div class="password">
+              <input type="password" id="password" name="password" autocomplete="current-password" maxlength="200" required>
+              <button type="button" class="password__toggle" id="toggle-pass" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button>
+            </div>
+          </div>
+          <button type="submit" class="btn login__submit" id="login-btn">Entrar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Panel -->
+    <section id="panel-view" class="container" aria-label="Panel de la estilista" hidden>
+      <nav class="subnav" aria-label="Secciones del panel">
+        <a href="#citas" id="nav-citas" aria-current="page">Solicitudes de cita</a>
+        <a href="#horario" id="nav-horario">Horario y bloqueos</a>
+      </nav>
+
+      <div id="citas-view">
+      <div class="panel__head">
+        <div>
+          <p class="eyebrow">Solicitudes de cita</p>
+          <h1 id="panel-title">Tu agenda</h1>
+        </div>
+        <div class="panel__tools">
+          <span class="panel__updated" id="updated" aria-live="polite"></span>
+          <button type="button" class="btn btn--ghost btn--small" id="refresh-btn">Actualizar</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Filtrar solicitudes">
+        <button role="tab" class="tab" id="tab-pending" data-tab="pending" aria-selected="true" aria-controls="list">Por confirmar <span class="tab__count" id="count-pending">0</span></button>
+        <button role="tab" class="tab" id="tab-upcoming" data-tab="upcoming" aria-selected="false" aria-controls="list" tabindex="-1">Próximas <span class="tab__count" id="count-upcoming">0</span></button>
+        <button role="tab" class="tab" id="tab-history" data-tab="history" aria-selected="false" aria-controls="list" tabindex="-1">Historial <span class="tab__count" id="count-history">0</span></button>
+      </div>
+
+      <div class="alert alert--error" id="panel-error" role="alert" hidden></div>
+      <div id="list" class="list" role="tabpanel" aria-live="polite" tabindex="0"></div>
+      <p class="visually-hidden" id="status-msg" role="status"></p>
+      </div>
+
+      <!-- Horario y bloqueos -->
+      <div id="horario-view" hidden>
+        <div class="panel__head">
+          <div>
+            <p class="eyebrow">Disponibilidad</p>
+            <h1 id="horario-title">Horario y bloqueos</h1>
+          </div>
+        </div>
+
+        <div class="alert alert--error" id="sched-error" role="alert" hidden></div>
+
+        <section class="block" aria-labelledby="weekly-title">
+          <h2 id="weekly-title" class="block__title">Horario semanal</h2>
+          <p class="block__lead">Activa los días que atiendes y define las franjas de cada uno. Cada servicio debe caber completo dentro de una franja, así que una pausa (por ejemplo, el almuerzo) separa dos franjas. Las clientas solo ven horarios dentro de lo que definas aquí, también en el chat.</p>
+          <div id="weekly-editor" class="week"></div>
+          <div class="block__actions">
+            <button type="button" class="btn" id="weekly-save" disabled>Guardar horario</button>
+            <button type="button" class="btn btn--ghost" id="weekly-reset" disabled>Descartar cambios</button>
+            <span class="block__state" id="weekly-state" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="off-title">
+          <h2 id="off-title" class="block__title">Bloquear fechas u horas</h2>
+          <p class="block__lead">Para vacaciones, citas personales, días libres o cualquier momento en que no atiendes. Las clientas dejan de ver esos horarios. Los bloqueos no cancelan citas que ya existan.</p>
+
+          <form id="off-form" class="off-form" novalidate>
+            <div class="field">
+              <label for="off-from">Desde</label>
+              <input type="date" id="off-from" required>
+            </div>
+            <div class="field">
+              <label for="off-to">Hasta <span class="hint">(opcional)</span></label>
+              <input type="date" id="off-to">
+            </div>
+            <div class="field field--check">
+              <label class="check"><input type="checkbox" id="off-allday" checked> <span>Todo el día</span></label>
+            </div>
+            <div class="field off-form__hours" id="off-hours" hidden>
+              <label for="off-start">De</label>
+              <select id="off-start" class="time"></select>
+              <label for="off-end">a</label>
+              <select id="off-end" class="time"></select>
+            </div>
+            <div class="field off-form__reason">
+              <label for="off-reason">Motivo <span class="hint">(opcional, solo lo ves tú)</span></label>
+              <input type="text" id="off-reason" maxlength="100" placeholder="Vacaciones, cita médica...">
+            </div>
+            <div class="off-form__submit">
+              <button type="submit" class="btn" id="off-submit">Bloquear</button>
+            </div>
+          </form>
+          <p class="block__state" id="off-state" role="status" aria-live="polite"></p>
+
+          <h3 class="block__subtitle">Bloqueos programados</h3>
+          <div id="off-list" class="off-list" tabindex="-1"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title" class="dialog__title">¿Confirmas?</h2>
+      <p id="dialog-text"></p>
+      <div class="dialog__actions">
+        <button value="ok" class="btn" id="dialog-ok">Sí, continuar</button>
+        <button value="cancel" class="btn btn--ghost" id="dialog-cancel">Volver</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; 2026 Bohórquez Style. Panel privado.</p>
+      <p><a href="/politica-datos">Política de tratamiento de datos</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

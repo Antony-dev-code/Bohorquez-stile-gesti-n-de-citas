@@ -1,0 +1,149 @@
+{
+  "_aviso": "Precios y duraciones de ejemplo para el prototipo. Todos los precios en pesos colombianos (COP). La duración incluye preparación y limpieza. Los precios con priceFrom=true son 'desde' y pueden subir según largo, densidad o estado del cabello.",
+  "services": [
+    {
+      "id": "corte-dama",
+      "category": "Cortes y peinados",
+      "name": "Corte de dama",
+      "description": "Lavado, corte según tu tipo de rostro y cabello, y secado.",
+      "durationMinutes": 60,
+      "priceCop": 45000,
+      "priceFrom": false
+    },
+    {
+      "id": "corte-caballero",
+      "category": "Cortes y peinados",
+      "name": "Corte de caballero",
+      "description": "Corte con máquina y tijera, y perfilado.",
+      "durationMinutes": 60,
+      "priceCop": 30000,
+      "priceFrom": false
+    },
+    {
+      "id": "corte-puntas",
+      "category": "Cortes y peinados",
+      "name": "Despuntado",
+      "description": "Retiro de puntas abiertas para mantener el largo.",
+      "durationMinutes": 30,
+      "priceCop": 25000,
+      "priceFrom": false
+    },
+    {
+      "id": "brushing",
+      "category": "Cortes y peinados",
+      "name": "Lavado y brushing",
+      "description": "Lavado, tratamiento rápido y secado con brushing.",
+      "durationMinutes": 60,
+      "priceCop": 35000,
+      "priceFrom": true
+    },
+    {
+      "id": "peinado-evento",
+      "category": "Cortes y peinados",
+      "name": "Peinado o recogido para evento",
+      "description": "Peinado para grados, matrimonios o fiestas. Se recomienda llegar con el cabello limpio y seco.",
+      "durationMinutes": 90,
+      "priceCop": 90000,
+      "priceFrom": true
+    },
+    {
+      "id": "tinte-raiz",
+      "category": "Color",
+      "name": "Tinte de raíz",
+      "description": "Aplicación de color solo en la raíz para cubrir canas o crecimiento.",
+      "durationMinutes": 120,
+      "priceCop": 110000,
+      "priceFrom": true
+    },
+    {
+      "id": "tinte-completo",
+      "category": "Color",
+      "name": "Tinte completo",
+      "description": "Cambio de color de raíz a puntas, con lavado y secado.",
+      "durationMinutes": 150,
+      "priceCop": 160000,
+      "priceFrom": true
+    },
+    {
+      "id": "tonalizante",
+      "category": "Color",
+      "name": "Matizado o tonalizante",
+      "description": "Neutraliza o ajusta tonos no deseados (amarillos, naranjas) sobre cabello ya aclarado.",
+      "durationMinutes": 60,
+      "priceCop": 90000,
+      "priceFrom": true
+    },
+    {
+      "id": "mechas-balayage",
+      "category": "Color",
+      "name": "Mechas o balayage",
+      "description": "Aclarado por zonas con técnica a mano, incluye matizado y secado.",
+      "durationMinutes": 180,
+      "priceCop": 350000,
+      "priceFrom": true
+    },
+    {
+      "id": "decoloracion",
+      "category": "Color",
+      "name": "Decoloración global",
+      "description": "Aclarado de todo el cabello. Si ya tiene tintes o alisados, la estilista ajusta el proceso.",
+      "durationMinutes": 180,
+      "priceCop": 280000,
+      "priceFrom": true
+    },
+    {
+      "id": "hidratacion",
+      "category": "Tratamientos",
+      "name": "Hidratación capilar",
+      "description": "Mascarilla profunda para devolver suavidad y brillo al cabello seco o maltratado.",
+      "durationMinutes": 60,
+      "priceCop": 60000,
+      "priceFrom": false
+    },
+    {
+      "id": "nutricion",
+      "category": "Tratamientos",
+      "name": "Nutrición capilar",
+      "description": "Tratamiento con aceites y proteínas para cabello opaco, quebradizo o con frizz.",
+      "durationMinutes": 60,
+      "priceCop": 70000,
+      "priceFrom": false
+    },
+    {
+      "id": "repolarizacion",
+      "category": "Tratamientos",
+      "name": "Repolarización capilar",
+      "description": "Tratamiento de reconstrucción que repone la carga y la fibra del cabello dañado por químicos, calor o decoloración.",
+      "durationMinutes": 120,
+      "priceCop": 150000,
+      "priceFrom": true
+    },
+    {
+      "id": "botox-capilar",
+      "category": "Tratamientos",
+      "name": "Botox capilar",
+      "description": "Tratamiento de relleno de fibra que reduce frizz y da brillo, sin alisar de forma permanente.",
+      "durationMinutes": 120,
+      "priceCop": 180000,
+      "priceFrom": true
+    },
+    {
+      "id": "tratamiento-cuero-cabelludo",
+      "category": "Tratamientos",
+      "name": "Tratamiento de cuero cabelludo",
+      "description": "Limpieza y tratamiento para caspa, exceso de grasa o sensibilidad, con masaje.",
+      "durationMinutes": 60,
+      "priceCop": 70000,
+      "priceFrom": false
+    },
+    {
+      "id": "alisado-keratina",
+      "category": "Alisados",
+      "name": "Alisado con keratina",
+      "description": "Alisado progresivo que reduce volumen y frizz por varios meses. El tiempo y el precio dependen del largo y la densidad.",
+      "durationMinutes": 180,
+      "priceCop": 280000,
+      "priceFrom": true
+    }
+  ]
+}

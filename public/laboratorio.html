@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio de embeddings | Bohórquez Style</title>
+  <meta name="description" content="Base de datos vectorial de referencia: guarda textos como vectores en el navegador y mide su parecido con la similitud coseno.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3B1842">
+  <link rel="icon" type="image/png" href="/img/logo-mariposa-dorada.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/lab.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="Bohórquez Style, inicio">
+        <img src="/img/logo-mariposa-dorada.png" alt="" width="48" height="48">
+        <span class="brand__name">Bohórquez<small>Laboratorio</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="/">Inicio</a>
+        <a href="/reservar">Reservar</a>
+        <a href="/laboratorio" aria-current="page">Laboratorio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="lab-hero">
+      <div class="container">
+        <p class="eyebrow">Módulo de referencia</p>
+        <h1>Laboratorio de <em>embeddings</em></h1>
+        <p class="lab-hero__lead">Una base de datos vectorial que vive en tu navegador. Guarda textos, conviértelos en vectores y mide con la fórmula del coseno cuánto se parece lo que alguien consulta a lo que ya guardaste.</p>
+      </div>
+    </section>
+
+    <section class="container lab-section" aria-labelledby="como-titulo">
+      <h2 id="como-titulo">Cómo funciona</h2>
+      <ol class="steps">
+        <li class="step-card"><span class="step-card__n">1</span><h3>Tokenizar</h3><p>El texto pasa a minúsculas y se le quitan tildes, signos y palabras vacías como «el», «de» o «para».</p></li>
+        <li class="step-card"><span class="step-card__n">2</span><h3>Vectorizar</h3><p>Cada palabra del vocabulario es una dimensión. El valor es cuántas veces aparece en el texto.</p></li>
+        <li class="step-card"><span class="step-card__n">3</span><h3>Guardar</h3><p>El texto, su vector y el vocabulario se guardan en el <code>localStorage</code> de este navegador.</p></li>
+        <li class="step-card"><span class="step-card__n">4</span><h3>Comparar</h3><p>La consulta se vectoriza igual y se mide su coseno contra cada vector guardado.</p></li>
+      </ol>
+
+      <div class="formula" role="group" aria-label="Fórmula de la similitud coseno">
+        <p class="formula__main">similitud(A, B) = <span class="frac"><span>A · B</span><span>‖A‖ × ‖B‖</span></span></p>
+        <p class="formula__parts"><strong>A · B</strong> = a₁·b₁ + a₂·b₂ + … &nbsp;&nbsp; <strong>‖A‖</strong> = √(a₁² + a₂² + …)</p>
+        <p class="formula__note">0 % = no comparten ninguna palabra · 100 % = mismas palabras en la misma proporción.</p>
+      </div>
+
+      <p class="lab-limit"><strong>Un límite a tener en cuenta:</strong> este modelo cuenta palabras. «Tinte» y «color» son palabras distintas y no se reconocen como parecidas. El chatbot del sitio usa los embeddings de Gemini, que sí entienden sinónimos.</p>
+    </section>
+
+    <section class="container" aria-label="Estado de la base">
+      <div class="metrics">
+        <div class="metric"><span class="metric__value" id="m-docs">0</span><span class="metric__label">Textos guardados</span></div>
+        <div class="metric"><span class="metric__value" id="m-dims">0</span><span class="metric__label">Dimensiones (palabras del vocabulario)</span></div>
+        <div class="metric"><span class="metric__value" id="m-size">0 KB</span><span class="metric__label">Ocupado en localStorage</span></div>
+      </div>
+      <div class="alert" id="store-notice" role="status" hidden></div>
+    </section>
+
+    <section class="container lab-grid" aria-label="Formularios">
+      <article class="lab-card" aria-labelledby="feed-title">
+        <p class="eyebrow">1 · Alimentar</p>
+        <h2 id="feed-title">Guardar un texto</h2>
+        <form id="feed-form" novalidate>
+          <div class="field">
+            <label for="feed-text">Texto o concepto</label>
+            <textarea id="feed-text" rows="4" maxlength="500" placeholder="Ej.: Hidratación capilar para cabello seco o maltratado" aria-describedby="feed-count feed-status"></textarea>
+            <p class="field__meta"><span id="feed-count">0 / 500</span></p>
+          </div>
+          <div class="lab-actions">
+            <button type="submit" class="btn" id="feed-btn">Vectorizar y guardar</button>
+            <button type="button" class="btn btn--ghost" id="import-btn">Importar catálogo del salón</button>
+          </div>
+          <p class="status" id="feed-status" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="lab-card" aria-labelledby="search-title">
+        <p class="eyebrow">2 · Consultar</p>
+        <h2 id="search-title">Buscar coincidencias</h2>
+        <form id="search-form" novalidate>
+          <div class="field">
+            <label for="search-text">Lo que escribiría una clienta</label>
+            <input type="text" id="search-text" maxlength="200" placeholder="Ej.: hidratación para mi cabello" autocomplete="off" aria-describedby="search-status">
+          </div>
+          <div class="lab-actions">
+            <button type="submit" class="btn" id="search-btn">Buscar coincidencias</button>
+          </div>
+          <div class="examples" aria-label="Consultas de ejemplo">
+            <span class="examples__label">Prueba con:</span>
+            <button type="button" class="chip chip--button" data-query="hidratación del cabello">hidratación del cabello</button>
+            <button type="button" class="chip chip--button" data-query="tinte para canas">tinte para canas</button>
+            <button type="button" class="chip chip--button" data-query="alisado con keratina">alisado con keratina</button>
+          </div>
+          <p class="status" id="search-status" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+
+    <section class="container lab-section" id="resultados" aria-labelledby="res-title" hidden>
+      <h2 id="res-title">Coincidencias</h2>
+      <div id="res-summary" class="res-summary"></div>
+      <ol id="res-list" class="matches"></ol>
+    </section>
+
+    <section class="container lab-section" aria-labelledby="base-title">
+      <div class="base-head">
+        <h2 id="base-title">Base guardada</h2>
+        <button type="button" class="btn btn--ghost btn--small" id="clear-btn" disabled>Vaciar base</button>
+      </div>
+      <details class="vocab" id="vocab-box">
+        <summary>Ver el vocabulario (<span id="vocab-count">0</span> dimensiones)</summary>
+        <p class="vocab__hint">La posición <em>n</em> de cada vector corresponde a la palabra <em>n</em> de esta lista.</p>
+        <ol class="vocab__list" id="vocab-list"></ol>
+      </details>
+      <ul id="doc-list" class="docs"></ul>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title" class="dialog__title">¿Vaciar la base?</h2>
+      <p id="dialog-text">Se borrarán todos los textos y sus vectores de este navegador. No se puede deshacer.</p>
+      <div class="dialog__actions">
+        <button value="ok" class="btn" id="dialog-ok">Sí, vaciar</button>
+        <button value="cancel" class="btn btn--ghost" id="dialog-cancel">Volver</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; 2026 Bohórquez Style. Módulo de referencia: los datos se quedan en tu navegador.</p>
+      <p><a href="/politica-datos">Política de tratamiento de datos</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/vector-lab.js"></script>
+</body>
+</html>
